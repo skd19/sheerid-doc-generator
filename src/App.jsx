@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Input, Label, TextField, Button, Separator, ScrollShadow, Tabs } from "@heroui/react";
 import { motion, AnimatePresence } from "framer-motion";
-import html2canvas from 'html2canvas';
+import html2canvas from 'html2canvas-pro';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 import { generateRandomData, generateTeacherData } from './utils/dataGenerator';
