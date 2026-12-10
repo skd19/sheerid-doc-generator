@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Input, Button, Card, CardBody, Divider, ScrollShadow, Spacer, Select, SelectItem, Tabs, Tab } from "@heroui/react";
+import { Input, Label, TextField, Button, Separator, ScrollShadow, Tabs } from "@heroui/react";
 import { motion, AnimatePresence } from "framer-motion";
 import html2canvas from 'html2canvas';
 import JSZip from 'jszip';
@@ -18,6 +18,18 @@ import TeacherIdBackTemplate from './components/TeacherIdBackTemplate';
 import TeachingCertificateTemplate from './components/TeachingCertificateTemplate';
 import EmploymentLetterTemplate from './components/EmploymentLetterTemplate';
 import SalaryStatementTemplate from './components/SalaryStatementTemplate';
+
+const FormField = ({ label, name, value, onChange }) => (
+  <TextField
+    className="w-full"
+    name={name}
+    value={value ?? ""}
+    onChange={(val) => onChange({ target: { name, value: val } })}
+  >
+    <Label className="text-xs">{label}</Label>
+    <Input fullWidth variant="secondary" className="text-sm" />
+  </TextField>
+);
 
 const App = () => {
   const [formData, setFormData] = useState(() => generateRandomData());
@@ -334,29 +346,27 @@ const App = () => {
           </div>
         </div>
 
-        <Divider orientation="vertical" className="h-8" />
+        <Separator orientation="vertical" className="h-8" />
 
         <span className="font-bold text-primary text-sm">Stitch:</span>
         <Button 
-          color="primary" 
-          variant="flat"
+          variant="secondary"
           size="sm"
-          onClick={() => exportStitched(false)}
-          isLoading={isGenerating}
+          onPress={() => exportStitched(false)}
+          isPending={isGenerating}
         >
           Grid
         </Button>
         <Button 
-          color="primary" 
-          variant="flat"
+          variant="secondary"
           size="sm"
-          onClick={() => exportStitched(true)}
-          isLoading={isGenerating}
+          onPress={() => exportStitched(true)}
+          isPending={isGenerating}
         >
           Horizontal
         </Button>
 
-        <Divider orientation="vertical" className="h-8" />
+        <Separator orientation="vertical" className="h-8" />
 
         <span className="font-bold text-primary text-sm">ZIP:</span>
         <label className="flex items-center gap-1 text-xs cursor-pointer">
@@ -369,52 +379,49 @@ const App = () => {
           +ID Card
         </label>
         <Button 
-          color="success" 
+          variant="primary"
           size="sm"
-          onClick={exportZipped}
-          isLoading={isGenerating}
+          className="bg-emerald-600 text-white hover:bg-emerald-500"
+          onPress={exportZipped}
+          isPending={isGenerating}
         >
           Download ZIP
         </Button>
 
-        <Divider orientation="vertical" className="h-8" />
+        <Separator orientation="vertical" className="h-8" />
 
         <span className="font-bold text-foreground/60 text-sm">Single:</span>
         {userMode === "student" ? (
           <>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenAdmissionRef, "Admission_Letter.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenAdmissionRef, "Admission_Letter.png")}
+              isPending={isGenerating}
             >
               Admission
             </Button>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenEnrollmentRef, "Enrollment_Certificate.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenEnrollmentRef, "Enrollment_Certificate.png")}
+              isPending={isGenerating}
             >
               Enrollment
             </Button>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenCardFrontRef, "Student_ID_Front.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenCardFrontRef, "Student_ID_Front.png")}
+              isPending={isGenerating}
             >
               ID Front
             </Button>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenCardBackRef, "Student_ID_Back.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenCardBackRef, "Student_ID_Back.png")}
+              isPending={isGenerating}
             >
               ID Back
             </Button>
@@ -422,47 +429,42 @@ const App = () => {
         ) : (
           <>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenTeachingCertRef, "Teaching_Certificate.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenTeachingCertRef, "Teaching_Certificate.png")}
+              isPending={isGenerating}
             >
               Certificate
             </Button>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenEmploymentLetterRef, "Employment_Letter.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenEmploymentLetterRef, "Employment_Letter.png")}
+              isPending={isGenerating}
             >
               Employment
             </Button>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenSalaryStatementRef, "Salary_Statement.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenSalaryStatementRef, "Salary_Statement.png")}
+              isPending={isGenerating}
             >
               Salary
             </Button>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenTeacherIdFrontRef, "Teacher_ID_Front.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenTeacherIdFrontRef, "Teacher_ID_Front.png")}
+              isPending={isGenerating}
             >
               ID Front
             </Button>
             <Button 
-              color="default" 
-              variant="flat"
+              variant="tertiary"
               size="sm"
-              onClick={() => exportSingle(hiddenTeacherIdBackRef, "Teacher_ID_Back.png")}
-              isLoading={isGenerating}
+              onPress={() => exportSingle(hiddenTeacherIdBackRef, "Teacher_ID_Back.png")}
+              isPending={isGenerating}
             >
               ID Back
             </Button>
@@ -477,10 +479,9 @@ const App = () => {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold text-primary">Input Data</h2>
               <Button 
-                color="secondary" 
-                variant="flat"
+                variant="secondary"
                 size="sm"
-                onClick={regenerateData}
+                onPress={regenerateData}
               >
                 Randomize
               </Button>
@@ -491,89 +492,79 @@ const App = () => {
               <div className="flex gap-3">
                 <div className="flex-1">
                   <label className="block text-xs font-medium text-foreground mb-1">University Logo</label>
-                  <Button 
-                    as="label" 
-                    variant="flat" 
-                    size="sm" 
-                    className="w-full cursor-pointer"
-                  >
+                  <label className="inline-flex items-center justify-center rounded-lg bg-zinc-800 hover:bg-zinc-700 text-foreground text-xs font-medium h-8 px-3 w-full cursor-pointer transition-colors">
                     Choose File
                     <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
-                  </Button>
+                  </label>
                 </div>
                 <div className="flex-1">
                   <label className="block text-xs font-medium text-foreground mb-1">
                     {userMode === "student" ? "Student Photo" : "Teacher Photo"}
                   </label>
-                  <Button 
-                    as="label" 
-                    variant="flat" 
-                    size="sm" 
-                    className="w-full cursor-pointer"
-                  >
+                  <label className="inline-flex items-center justify-center rounded-lg bg-zinc-800 hover:bg-zinc-700 text-foreground text-xs font-medium h-8 px-3 w-full cursor-pointer transition-colors">
                     Choose File
                     <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
-                  </Button>
+                  </label>
                 </div>
               </div>
 
-              <Divider className="my-1" />
+              <Separator className="my-1" />
               <h3 className="text-sm font-semibold text-foreground/70">University Info</h3>
               
-              <Input label="University Name" name="universityName" value={formData.universityName} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-              <Input label="University Address" name="universityAddress" value={formData.universityAddress} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+              <FormField label="University Name" name="universityName" value={formData.universityName} onChange={handleInputChange} />
+              <FormField label="University Address" name="universityAddress" value={formData.universityAddress} onChange={handleInputChange} />
 
-              <Divider className="my-1" />
+              <Separator className="my-1" />
               <h3 className="text-sm font-semibold text-foreground/70">
                 {userMode === "student" ? "Student Info" : "Teacher Info"}
               </h3>
               
               {userMode === "student" ? (
-                <Input label="Student Name" name="studentName" value={formData.studentName} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+                <FormField label="Student Name" name="studentName" value={formData.studentName} onChange={handleInputChange} />
               ) : (
-                <Input label="Teacher Name" name="teacherFullName" value={formData.teacherFullName} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+                <FormField label="Teacher Name" name="teacherFullName" value={formData.teacherFullName} onChange={handleInputChange} />
               )}
               {userMode === "student" ? (
                 <>
-                  <Input label="Student ID" name="studentID" value={formData.studentID} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-                  <Input label="Address" name="address" value={formData.address} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+                  <FormField label="Student ID" name="studentID" value={formData.studentID} onChange={handleInputChange} />
+                  <FormField label="Address" name="address" value={formData.address} onChange={handleInputChange} />
                   
-                  <Divider className="my-1" />
+                  <Separator className="my-1" />
                   <h3 className="text-sm font-semibold text-foreground/70">Academic Info</h3>
                   
-                  <Input label="Term" name="term" value={formData.term} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-                  <Input label="Major" name="major" value={formData.major} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-                  <Input label="Program" name="program" value={formData.program} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-                  <Input label="College" name="college" value={formData.college} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+                  <FormField label="Term" name="term" value={formData.term} onChange={handleInputChange} />
+                  <FormField label="Major" name="major" value={formData.major} onChange={handleInputChange} />
+                  <FormField label="Program" name="program" value={formData.program} onChange={handleInputChange} />
+                  <FormField label="College" name="college" value={formData.college} onChange={handleInputChange} />
                 </>
               ) : (
                 <>
-                  <Input label="Employee ID" name="employeeID" value={formData.employeeID} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-                  <Input label="Address" name="address" value={formData.address} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+                  <FormField label="Employee ID" name="employeeID" value={formData.employeeID} onChange={handleInputChange} />
+                  <FormField label="Address" name="address" value={formData.address} onChange={handleInputChange} />
                   
-                  <Divider className="my-1" />
+                  <Separator className="my-1" />
                   <h3 className="text-sm font-semibold text-foreground/70">Employment Info</h3>
                   
-                  <Input label="Department" name="department" value={formData.department} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-                  <Input label="Position" name="position" value={formData.position} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-                  <Input label="College" name="college" value={formData.college} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-                  <Input label="Hire Date" name="hireDate" value={formData.hireDate} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+                  <FormField label="Department" name="department" value={formData.department} onChange={handleInputChange} />
+                  <FormField label="Position" name="position" value={formData.position} onChange={handleInputChange} />
+                  <FormField label="College" name="college" value={formData.college} onChange={handleInputChange} />
+                  <FormField label="Hire Date" name="hireDate" value={formData.hireDate} onChange={handleInputChange} />
                 </>
               )}
               
-              <Divider className="my-1" />
+              <Separator className="my-1" />
               <h3 className="text-sm font-semibold text-foreground/70">Dates</h3>
               
-              <Input label="Statement Date" name="statementDate" value={formData.statementDate} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-              <Input label="Due Date" name="dueDate" value={formData.dueDate} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-              <Input label="Issue Date" name="issueDate" value={formData.issueDate} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+              <FormField label="Statement Date" name="statementDate" value={formData.statementDate} onChange={handleInputChange} />
+              <FormField label="Due Date" name="dueDate" value={formData.dueDate} onChange={handleInputChange} />
+              <FormField label="Issue Date" name="issueDate" value={formData.issueDate} onChange={handleInputChange} />
               
-              <Divider className="my-1" />
+              <Separator className="my-1" />
               <h3 className="text-sm font-semibold text-foreground/70">Student ID Card</h3>
               
-              <Input label="Card Subtitle" name="cardSubtitle" value={formData.cardSubtitle} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-              <Input label="Card Issue Date" name="cardIssueDate" value={formData.cardIssueDate} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
-              <Input label="Card Valid Until" name="cardValidDate" value={formData.cardValidDate} onChange={handleInputChange} variant="bordered" labelPlacement="outside" size="sm" />
+              <FormField label="Card Subtitle" name="cardSubtitle" value={formData.cardSubtitle} onChange={handleInputChange} />
+              <FormField label="Card Issue Date" name="cardIssueDate" value={formData.cardIssueDate} onChange={handleInputChange} />
+              <FormField label="Card Valid Until" name="cardValidDate" value={formData.cardValidDate} onChange={handleInputChange} />
             </div>
           </ScrollShadow>
         </div>
@@ -638,22 +629,29 @@ const App = () => {
         
         {/* Canvas Switcher Tabs - Floating at Top */}
         <div className="absolute top-6 z-40">
-            <Tabs 
-                aria-label="Canvas Selection" 
-                color="primary" 
-                variant="bordered"
+            <Tabs
                 selectedKey={activeCanvas}
                 onSelectionChange={setActiveCanvas}
-                classNames={{
-                    tabList: "bg-zinc-800/80 backdrop-blur-md border border-white/10 p-1 rounded-lg",
-                    cursor: "bg-primary",
-                    tab: "h-10 px-6 text-sm",
-                    tabContent: "group-data-[selected=true]:text-white text-zinc-400 font-medium"
-                }}
             >
-                <Tab key="main" title={userMode === "student" ? "Standard Documents (3)" : "Core Documents (3)"} />
-                <Tab key="extra" title={userMode === "student" ? "Extra Documents (2)" : "Extra Documents"} />
-                <Tab key="card" title={userMode === "student" ? "Student ID Card" : "Faculty ID Card"} />
+              <Tabs.ListContainer>
+                <Tabs.List
+                  aria-label="Canvas Selection"
+                  className="bg-zinc-800/80 backdrop-blur-md border border-white/10 p-1 rounded-lg"
+                >
+                  <Tabs.Tab id="main" className="h-10 px-6 text-sm font-medium">
+                    {userMode === "student" ? "Standard Documents (3)" : "Core Documents (3)"}
+                    <Tabs.Indicator />
+                  </Tabs.Tab>
+                  <Tabs.Tab id="extra" className="h-10 px-6 text-sm font-medium">
+                    {userMode === "student" ? "Extra Documents (2)" : "Extra Documents"}
+                    <Tabs.Indicator />
+                  </Tabs.Tab>
+                  <Tabs.Tab id="card" className="h-10 px-6 text-sm font-medium">
+                    {userMode === "student" ? "Student ID Card" : "Faculty ID Card"}
+                    <Tabs.Indicator />
+                  </Tabs.Tab>
+                </Tabs.List>
+              </Tabs.ListContainer>
             </Tabs>
         </div>
 
@@ -667,7 +665,7 @@ const App = () => {
         
         {/* Zoom Controls */}
         <div className="absolute bottom-8 right-8 flex gap-2 z-30">
-            <Button isIconOnly color="secondary" variant="flat" onClick={handleZoomOut} aria-label="Zoom Out">
+            <Button isIconOnly variant="secondary" onPress={handleZoomOut} aria-label="Zoom Out">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 12h-15" />
                 </svg>
@@ -675,7 +673,7 @@ const App = () => {
             <div className="bg-zinc-800 text-white px-3 py-2 rounded-lg flex items-center font-mono text-sm">
                 {Math.round(scale * 100)}%
             </div>
-            <Button isIconOnly color="secondary" variant="flat" onClick={handleZoomIn} aria-label="Zoom In">
+            <Button isIconOnly variant="secondary" onPress={handleZoomIn} aria-label="Zoom In">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
